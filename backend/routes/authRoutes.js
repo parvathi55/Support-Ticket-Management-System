@@ -70,7 +70,8 @@ router.post("/login", async (req, res) => {
         res.json({
             message: "Login successful",
             token,
-            role: user.role
+            role: user.role,
+            userId: user._id
         });
 
     } catch (error) {
@@ -81,3 +82,4 @@ router.post("/login", async (req, res) => {
 });
 
 module.exports = router;
+

@@ -17,13 +17,16 @@ router.post("/create", protect, allowRoles("CUSTOMER"), async (req, res) => {
             });
         }
 
-        const agent = await User.findOne({ role: "AGENT" });
+        // Find the first available agent
+        const agent = await User.findOne({ role: "AGENT" }).sort({ createdAt: 1 });
 
         if (!agent) {
             return res.status(400).json({
                 message: "No agents available"
             });
         }
+
+        console.log("Auto assigned agent:", agent.email);
 
         const ticket = await Ticket.create({
             title,
@@ -38,7 +41,9 @@ router.post("/create", protect, allowRoles("CUSTOMER"), async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: error.message
+        });
     }
 });
 
@@ -55,7 +60,9 @@ router.get("/my-tickets", protect, allowRoles("CUSTOMER"), async (req, res) => {
         res.json(tickets);
 
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: error.message
+        });
     }
 });
 
@@ -69,7 +76,9 @@ router.get("/assigned", protect, allowRoles("AGENT"), async (req, res) => {
         res.json(tickets);
 
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: error.message
+        });
     }
 });
 
@@ -83,7 +92,9 @@ router.get("/agents", protect, allowRoles("AGENT"), async (req, res) => {
         res.json(agents);
 
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: error.message
+        });
     }
 });
 
@@ -118,7 +129,9 @@ router.put("/update-status/:id", protect, allowRoles("AGENT"), async (req, res) 
         });
 
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: error.message
+        });
     }
 });
 
@@ -185,9 +198,12 @@ router.put("/reassign/:id", protect, allowRoles("AGENT"), async (req, res) => {
         });
 
     } catch (error) {
-        res.status(500).json({ message: error.message });
+        res.status(500).json({
+            message: error.message
+        });
     }
 });
 
 module.exports = router;
+
 
