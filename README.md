@@ -1,24 +1,20 @@
 
+
 # Support Ticket Management System
 
-![Project Banner](https://capsule-render.vercel.app/api?type=rect&color=gradient&customColorList=12,20,24&height=180&section=header&text=Support%20Ticket%20Management&fontSize=32&fontColor=334155&animation=fadeIn&desc=Full%20Stack%20Web%20Application&descAlignY=70&descSize=16)
+![Project Banner](https://capsule-render.vercel.app/api?type=waving&color=EDE9FE&height=180&section=header&text=Support%20Ticket%20Management&fontSize=32&fontColor=334155)
 
 <p align="center">
-  A full-stack web application designed to simplify customer support operations through ticket creation, assignment, tracking, and resolution.
+  A Full Stack Web Application for managing customer support tickets.
 </p>
 
 <p align="center">
-  ![React](https://img.shields.io/badge/React-DBEAFE?style=for-the-badge&logo=react&logoColor=2563EB)
-  ![Vite](https://img.shields.io/badge/Vite-F3E8FF?style=for-the-badge&logo=vite&logoColor=7C3AED)
-  ![CSS](https://img.shields.io/badge/CSS-FCE7F3?style=for-the-badge&logo=css3&logoColor=DB2777)
-  ![JavaScript](https://img.shields.io/badge/JavaScript-FEF3C7?style=for-the-badge&logo=javascript&logoColor=D97706)
-</p>
-
-<p align="center">
-  ![Node.js](https://img.shields.io/badge/Node.js-D1FAE5?style=for-the-badge&logo=node.js&logoColor=059669)
-  ![Express](https://img.shields.io/badge/Express-E2E8F0?style=for-the-badge&logo=express&logoColor=334155)
-  ![MongoDB](https://img.shields.io/badge/MongoDB-D1FAE5?style=for-the-badge&logo=mongodb&logoColor=059669)
-  ![JWT](https://img.shields.io/badge/JWT-FCE7F3?style=for-the-badge&logo=jsonwebtokens&logoColor=DB2777)
+  <img src="https://img.shields.io/badge/React-DBEAFE?style=for-the-badge&logo=react&logoColor=2563EB" />
+  <img src="https://img.shields.io/badge/JavaScript-FEF3C7?style=for-the-badge&logo=javascript&logoColor=D97706" />
+  <img src="https://img.shields.io/badge/Vite-F3E8FF?style=for-the-badge&logo=vite&logoColor=7C3AED" />
+  <img src="https://img.shields.io/badge/Node.js-D1FAE5?style=for-the-badge&logo=node.js&logoColor=059669" />
+  <img src="https://img.shields.io/badge/Express-E2E8F0?style=for-the-badge&logo=express&logoColor=334155" />
+  <img src="https://img.shields.io/badge/MongoDB-D1FAE5?style=for-the-badge&logo=mongodb&logoColor=059669" />
 </p>
 
 ---
