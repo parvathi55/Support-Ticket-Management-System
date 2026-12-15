@@ -1,11 +1,11 @@
 
 import { useEffect, useState } from 'react';
-import { createTicket, getMyTickets } from '../api/tickets';
+import { createTicket, getMyTickets } from '../api/tickets.js';
 
 function CustomerDashboard() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [tickets, setTickets] = useState<any[]>([]);
+  const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(false);
 
   async function loadTickets() {
@@ -17,7 +17,7 @@ function CustomerDashboard() {
       } else {
         alert(data.message || 'Unable to load tickets');
       }
-    } catch (error) {
+    } catch {
       alert('Unable to connect to ticket API');
     }
   }
@@ -26,7 +26,7 @@ function CustomerDashboard() {
     loadTickets();
   }, []);
 
-  async function handleCreate(e: React.FormEvent) {
+  async function handleCreate(e) {
     e.preventDefault();
     setLoading(true);
 
@@ -41,7 +41,7 @@ function CustomerDashboard() {
       } else {
         alert(data.message || 'Ticket creation failed');
       }
-    } catch (error) {
+    } catch {
       alert('Unable to connect to backend');
     } finally {
       setLoading(false);

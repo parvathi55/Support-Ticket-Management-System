@@ -1,12 +1,7 @@
 
 const API_URL = 'http://localhost:5000/api/auth';
 
-export async function registerUser(data: {
-  name: string;
-  email: string;
-  password: string;
-  role: string;
-}) {
+export async function registerUser(data) {
   const response = await fetch(`${API_URL}/register`, {
     method: 'POST',
     headers: {
@@ -18,10 +13,7 @@ export async function registerUser(data: {
   return response.json();
 }
 
-export async function loginUser(data: {
-  email: string;
-  password: string;
-}) {
+export async function loginUser(data) {
   const response = await fetch(`${API_URL}/login`, {
     method: 'POST',
     headers: {

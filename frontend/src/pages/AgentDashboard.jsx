@@ -5,13 +5,13 @@ import {
   getAgents,
   updateTicketStatus,
   reassignTicket,
-} from '../api/tickets';
+} from '../api/tickets.js';
 
 function AgentDashboard() {
-  const [tickets, setTickets] = useState<any[]>([]);
-  const [agents, setAgents] = useState<any[]>([]);
-  const [selectedStatus, setSelectedStatus] = useState<Record<string, string>>({});
-  const [selectedAgent, setSelectedAgent] = useState<Record<string, string>>({});
+  const [tickets, setTickets] = useState([]);
+  const [agents, setAgents] = useState([]);
+  const [selectedStatus, setSelectedStatus] = useState({});
+  const [selectedAgent, setSelectedAgent] = useState({});
 
   async function loadData() {
     const ticketData = await getAssignedTickets();
@@ -32,7 +32,7 @@ function AgentDashboard() {
     loadData();
   }, []);
 
-  async function handleStatusUpdate(id: string) {
+  async function handleStatusUpdate(id) {
     const status = selectedStatus[id] || 'OPEN';
     const data = await updateTicketStatus(id, status);
 
@@ -43,7 +43,7 @@ function AgentDashboard() {
     }
   }
 
-  async function handleReassign(id: string) {
+  async function handleReassign(id) {
     const newAgentId = selectedAgent[id];
 
     if (!newAgentId) {

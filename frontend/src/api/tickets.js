@@ -11,10 +11,7 @@ function getHeaders() {
 }
 
 // CUSTOMER - CREATE TICKET
-export async function createTicket(data: {
-  title: string;
-  description: string;
-}) {
+export async function createTicket(data) {
   const response = await fetch(`${API_URL}/create`, {
     method: 'POST',
     headers: getHeaders(),
@@ -55,10 +52,7 @@ export async function getAgents() {
 }
 
 // AGENT - UPDATE TICKET STATUS
-export async function updateTicketStatus(
-  id: string,
-  status: string
-) {
+export async function updateTicketStatus(id, status) {
   const response = await fetch(`${API_URL}/update-status/${id}`, {
     method: 'PUT',
     headers: getHeaders(),
@@ -69,10 +63,7 @@ export async function updateTicketStatus(
 }
 
 // AGENT - REASSIGN TICKET
-export async function reassignTicket(
-  id: string,
-  newAgentId: string
-) {
+export async function reassignTicket(id, newAgentId) {
   const response = await fetch(`${API_URL}/reassign/${id}`, {
     method: 'PUT',
     headers: getHeaders(),

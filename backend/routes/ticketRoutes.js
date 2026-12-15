@@ -17,12 +17,15 @@ router.post("/create", protect, allowRoles("CUSTOMER"), async (req, res) => {
             });
         }
 
-        // Find the first available agent
-        const agent = await User.findOne({ role: "AGENT" }).sort({ createdAt: 1 });
+        // Assign new tickets to the main agent account
+        const agent = await User.findOne({
+            email: "agent@gmail.com",
+            role: "AGENT"
+        });
 
         if (!agent) {
             return res.status(400).json({
-                message: "No agents available"
+                message: "Main agent account not found"
             });
         }
 
@@ -205,5 +208,6 @@ router.put("/reassign/:id", protect, allowRoles("AGENT"), async (req, res) => {
 });
 
 module.exports = router;
+
 
 
