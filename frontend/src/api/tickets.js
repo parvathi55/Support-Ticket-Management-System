@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:5000/api/tickets';
+const API_URL = 'https://support-ticket-management-system-1lbj.onrender.com/api/tickets';
 
 function getHeaders() {
   const token = localStorage.getItem('token');
