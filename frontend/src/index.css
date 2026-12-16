@@ -221,10 +221,173 @@ a:hover {
   font-size: 14px;
 }
 
+/* PASSWORD EYE ICON */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.password-wrapper input {
+  padding-right: 50px;
+}
+
+.password-wrapper .eye-button {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  color: #60a5fa;
+}
+
+.password-wrapper .eye-button:hover {
+  background: transparent;
+  color: #93c5fd;
+  transform: translateY(-50%);
+}
+
 hr {
   border: none;
   border-top: 1px solid #394761;
   margin: 22px 0;
+}
+
+/* PROFESSIONAL DASHBOARD HEADER */
+.dashboard-header {
+  width: 100%;
+  min-height: 85px;
+  padding: 18px 35px;
+  background: linear-gradient(110deg, #101c35, #172d50);
+  border: 1px solid #293d5e;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+  margin-bottom: 35px;
+}
+
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.dashboard-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #3b82f6, #6366f1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.dashboard-brand h2 {
+  color: white;
+  margin: 0;
+  font-size: 21px;
+}
+
+.dashboard-brand p {
+  color: #94a3b8;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  margin: 4px 0 0;
+}
+
+.dashboard-user {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.dashboard-user-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: white;
+  font-size: 14px;
+}
+
+.dashboard-user-info small {
+  color: #93c5fd;
+}
+
+.dashboard-logout {
+  background: #2563eb;
+  padding: 11px 22px;
+  border-radius: 8px;
+  margin: 0;
+}
+
+.dashboard-logout:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+}
+
+.dashboard-content {
+  width: 100%;
+}
+
+.dashboard-welcome {
+  padding: 25px 30px;
+  margin-bottom: 30px;
+  border-radius: 14px;
+  background: linear-gradient(110deg, #1e3a5f, #263b69);
+  border: 1px solid #354f79;
+}
+
+.dashboard-welcome h1 {
+  text-align: left;
+  margin: 0 0 8px;
+  color: white;
+}
+
+.dashboard-welcome p {
+  color: #cbd5e1;
+  margin: 0;
+}
+
+/* CUSTOMER TICKET FORM */
+.ticket-create-form {
+  width: 100%;
+  max-width: 100%;
+  margin: 20px 0 40px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #171f33;
+  border: 1px solid #303b55;
+  border-radius: 16px;
+}
+
+.ticket-create-form input,
+.ticket-create-form textarea {
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+}
+
+.ticket-create-form textarea {
+  min-height: 150px;
+}
+
+.ticket-create-form button {
+  align-self: flex-start;
+  min-width: 170px;
+  margin: 0;
 }
 
 /* MOBILE RESPONSIVE */
@@ -256,5 +419,24 @@ hr {
 
   #root > div > div:has(> h3) {
     padding: 18px;
+  }
+
+  .dashboard-header {
+    padding: 15px;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .dashboard-user {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dashboard-welcome {
+    padding: 20px;
+  }
+
+  .ticket-create-form {
+    padding: 20px;
   }
 }

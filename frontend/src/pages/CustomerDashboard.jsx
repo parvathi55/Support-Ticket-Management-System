@@ -1,12 +1,22 @@
 
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { createTicket, getMyTickets } from '../api/tickets.js';
 
 function CustomerDashboard() {
+  const navigate = useNavigate();
+
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [tickets, setTickets] = useState([]);
   const [loading, setLoading] = useState(false);
+
+  function handleLogout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+    localStorage.removeItem('userId');
+    navigate('/');
+  }
 
   async function loadTickets() {
     try {
@@ -50,6 +60,10 @@ function CustomerDashboard() {
 
   return (
     <div>
+      <button onClick={handleLogout} style={{ float: 'right' }}>
+        Logout
+      </button>
+
       <h1>Customer Dashboard</h1>
 
       <h2>Raise Support Ticket</h2>
@@ -63,16 +77,12 @@ function CustomerDashboard() {
           required
         />
 
-        <br /><br />
-
         <textarea
           placeholder="Describe your issue"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           required
         />
-
-        <br /><br />
 
         <button type="submit" disabled={loading}>
           {loading ? 'Creating...' : 'Create Ticket'}
@@ -101,4 +111,5 @@ function CustomerDashboard() {
 }
 
 export default CustomerDashboard;
+
 

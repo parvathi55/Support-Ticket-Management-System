@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import {
   getAssignedTickets,
   getAgents,
@@ -8,10 +9,20 @@ import {
 } from '../api/tickets.js';
 
 function AgentDashboard() {
+  const navigate = useNavigate();
+
   const [tickets, setTickets] = useState([]);
   const [agents, setAgents] = useState([]);
   const [selectedStatus, setSelectedStatus] = useState({});
   const [selectedAgent, setSelectedAgent] = useState({});
+  const [updatedTickets, setUpdatedTickets] = useState([]);
+
+  function handleLogout() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('role');
+    localStorage.removeItem('userId');
+    navigate('/');
+  }
 
   async function loadData() {
     const ticketData = await getAssignedTickets();
@@ -33,13 +44,21 @@ function AgentDashboard() {
   }, []);
 
   async function handleStatusUpdate(id) {
-    const status = selectedStatus[id] || 'OPEN';
+    const status = selectedStatus[id];
+
+    if (!status) {
+      alert('Please select a status');
+      return;
+    }
+
     const data = await updateTicketStatus(id, status);
 
-    alert(data.message || 'Status update completed');
-
     if (data.ticket) {
+      setUpdatedTickets((previous) => [...previous, id]);
+      alert('Status updated successfully');
       loadData();
+    } else {
+      alert(data.message || 'Status update failed');
     }
   }
 
@@ -62,8 +81,11 @@ function AgentDashboard() {
 
   return (
     <div>
-      <h1>Agent Dashboard</h1>
+      <button onClick={handleLogout} style={{ float: 'right' }}>
+        Logout
+      </button>
 
+      <h1>Agent Dashboard</h1>
       <h2>Assigned Tickets</h2>
 
       {tickets.length === 0 ? (
@@ -78,25 +100,29 @@ function AgentDashboard() {
               Customer: {ticket.customer?.name || 'Unknown'}
             </p>
 
-            <h3>Update Status</h3>
+            {!updatedTickets.includes(ticket._id) && (
+              <>
+                <h3>Update Status</h3>
 
-            <select
-              value={selectedStatus[ticket._id] || ticket.status || 'OPEN'}
-              onChange={(e) =>
-                setSelectedStatus({
-                  ...selectedStatus,
-                  [ticket._id]: e.target.value,
-                })
-              }
-            >
-              <option value="OPEN">Open</option>
-              <option value="IN_PROGRESS">In Progress</option>
-              <option value="RESOLVED">Resolved</option>
-            </select>
+                <select
+                  value={selectedStatus[ticket._id] || ticket.status || 'OPEN'}
+                  onChange={(e) =>
+                    setSelectedStatus({
+                      ...selectedStatus,
+                      [ticket._id]: e.target.value,
+                    })
+                  }
+                >
+                  <option value="OPEN">Open</option>
+                  <option value="IN_PROGRESS">In Progress</option>
+                  <option value="RESOLVED">Resolved</option>
+                </select>
 
-            <button onClick={() => handleStatusUpdate(ticket._id)}>
-              Update Status
-            </button>
+                <button onClick={() => handleStatusUpdate(ticket._id)}>
+                  Update Status
+                </button>
+              </>
+            )}
 
             <h3>Reassign Ticket</h3>
 
@@ -116,7 +142,10 @@ function AgentDashboard() {
                   <option value="">Select Agent</option>
 
                   {agents
-                    .filter((agent) => agent._id !== localStorage.getItem('userId'))
+                    .filter(
+                      (agent) =>
+                        agent._id !== localStorage.getItem('userId')
+                    )
                     .map((agent) => (
                       <option key={agent._id} value={agent._id}>
                         {agent.name} ({agent.email})
@@ -139,3 +168,4 @@ function AgentDashboard() {
 }
 
 export default AgentDashboard;
+
