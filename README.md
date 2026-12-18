@@ -31,7 +31,6 @@
 
 ---
 
-## Project Banner
 ## Project Overview
 
 The **Support Ticket Management System** is a full-stack web application that allows customers to raise support tickets and agents to manage and resolve them.
