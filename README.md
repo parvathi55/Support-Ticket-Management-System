@@ -18,6 +18,19 @@
 </p>
 
 ---
+Project Links
+
+Backend
+
+GitHub Repository: https://github.com/parvathi55/Support-Ticket-Management-System-Backend
+
+Deployment: https://support-ticket-management-system-1lbj.onrender.com
+
+Frontend
+
+GitHub Repository: https://github.com/parvathi55/Support-Ticket-Management-System-Frontend
+
+Deployment: https://frontend-support-ticket-management.vercel.app/
 
 ## Project Overview
 
@@ -277,8 +290,6 @@ http://localhost:5173
 | Database | MongoDB Atlas | Connected |
 | Frontend | Vercel | Pending |
 
-**Backend URL:**  
-https://support-ticket-management-system-1lbj.onrender.com
 
 ## Future Enhancements
 
