@@ -18,20 +18,20 @@
 </p>
 
 ---
-Project Links
 
-Backend
+## Project Links
 
-GitHub Repository: https://github.com/parvathi55/Support-Ticket-Management-System-Backend
+### Backend
+- **GitHub Repository:** https://github.com/parvathi55/Support-Ticket-Management-System-Backend
+- **Deployment:** https://support-ticket-management-system-1lbj.onrender.com
 
-Deployment: https://support-ticket-management-system-1lbj.onrender.com
+### Frontend
+- **GitHub Repository:** https://github.com/parvathi55/Support-Ticket-Management-System-Frontend
+- **Deployment:** https://frontend-support-ticket-management.vercel.app/
 
-Frontend
+---
 
-GitHub Repository: https://github.com/parvathi55/Support-Ticket-Management-System-Frontend
-
-Deployment: https://frontend-support-ticket-management.vercel.app/
-
+## Project Banner
 ## Project Overview
 
 The **Support Ticket Management System** is a full-stack web application that allows customers to raise support tickets and agents to manage and resolve them.
